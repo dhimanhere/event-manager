@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Event Management System</h1>
+            <p>Organize, manage, and track your events with ease</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('upcoming-events')">Upcoming Events</button>
+            <button class="tab-btn" onclick="showTab('add-event')">Add Event</button>
+            <button class="tab-btn" onclick="showTab('manage-events')">Manage Events</button>
+        </div>
+
+        <!-- Upcoming Events Tab -->
+        <div id="upcoming-events" class="tab-content">
+            <h2>Upcoming Events</h2>
+            <div class="upcoming-stats" id="upcoming-stats"></div>
+            <div id="upcoming-events-list"></div>
+        </div>
+
+        <!-- Add Event Tab -->
+        <div id="add-event" class="tab-content hidden">
+            <h2>Create New Event</h2>
+            <form id="event-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="event-title">Event Title *</label>
+                        <input type="text" id="event-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-date">Event Date *</label>
+                        <input type="datetime-local" id="event-date" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="event-manager">Event Manager *</label>
+                        <input type="text" id="event-manager" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-location">Location</label>
+                        <input type="text" id="event-location">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="event-description">Event Description</label>
+                    <textarea id="event-description" placeholder="Describe your event..."></textarea>
+                </div>
+
+                <div class="speaker-form">
+                    <h3>Add Speakers</h3>
+                    <div class="speaker-inputs">
+                        <input type="text" id="speaker-name" placeholder="Speaker Name">
+                        <input type="url" id="speaker-twitter" placeholder="Twitter URL">
+                        <input type="url" id="speaker-linkedin" placeholder="LinkedIn URL">
+                        <input type="url" id="speaker-website" placeholder="Website URL">
+                        <button type="button" class="btn" onclick="addSpeaker()">Add Speaker</button>
+                    </div>
+                    <div class="speakers-preview" id="speakers-preview"></div>
+                </div>
+
+                <button type="submit" class="btn">Create Event</button>
+            </form>
+        </div>
+
+        <!-- Manage Events Tab -->
+        <div id="manage-events" class="tab-content hidden">
+            <h2>Manage Events</h2>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search events..." oninput="filterEvents()">
+            </div>
+            <div id="events-list"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
